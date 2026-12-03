@@ -1,0 +1,954 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Libre Franklin;
+  background-color:#F7FAFA;
+  line-height: 1.5;
+}
+/* ================= Navigation menu ================= */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 4rem;
+  background-color:#F7FAFA;
+  position: relative; 
+   z-index: 9999;
+}
+.logo-area {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+}
+.avatar {
+  width: 99px;
+  height: 99px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar img {
+  width:100%;
+  height: 100%;
+  object-fit: cover;
+}
+.title-area h1 { font-size: 2.5rem; color: #2F565D; margin-bottom:-1rem;}
+.title-area p { font-size:1.5rem; color: #7CAEB6; letter-spacing: 1px; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.site-nav a {
+  text-decoration: none;
+  color: #406C72;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+.site-nav a.active {
+  background-color: #eaf0f2;
+  color: #406C72;
+  font-weight: bold;
+}
+.site-nav > a:hover,
+.nav-dropdown > a:hover {
+  background-color: #eaf0f2;
+  color: #2F565D;
+}
+/* Dropdown menu*/
+.nav-dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 130%;
+  background: #fff;
+  border-radius: 6px;
+  min-width: 140px;
+  flex-direction: column;
+  z-index: 999;
+}
+/* AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at  https://www.doubao.com/thread/xPsVltDpGKe471nMX*/
+.nav-dropdown:hover .dropdown-menu {
+  display: flex;
+}
+.dropdown-menu a {
+  padding: 0.6rem 1rem;
+  display: block;
+}
+.dropdown-menu a:hover {
+  background-color: #eaf0f2;
+}/*AI Declaration ends: text-wrap */
+.nav-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #2F565D;
+}
+@media (max-width: 992px) {
+  .nav-toggle {
+    display: block;
+    outline: none;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100% ;
+    flex-direction: column;
+    background: #ffffff; 
+    padding: 1rem; 
+    gap: 0.5rem;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+  }
+  .site-nav.active {
+    display: flex ;
+  }
+  .nav-dropdown {
+    width: 100% ;
+    margin: 0 ;
+    padding: 0 ;
+  }
+  .site-nav > a,
+  .nav-dropdown > a {
+    width: 100% ;
+    padding: 1rem 1.2rem ;
+    box-sizing: border-box ;
+    text-align: left ;
+    display: flex ;
+    justify-content: space-between ;
+    align-items: center;
+    border-radius: 8px ; 
+    color: #2F565D;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease;
+  }
+  .site-nav > a:hover,
+  .nav-dropdown > a:hover,
+  .nav-dropdown.open > a {
+    background-color: #EAF2F3 ;
+    color: #2F565D ;            
+  }
+  .site-nav > a.active {
+    background-color: #7CAEB6;
+    color: #ffffff ;
+  }
+  .site-nav .dropdown-menu {
+    position: static ;
+    display: none; 
+    width: 100% ;
+    margin-top: 0.5rem;
+  }
+  .nav-dropdown.open .dropdown-menu {
+    display: flex ;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .site-nav .dropdown-menu a {
+    width: 100% ;
+    padding: 0.8rem 1.2rem 0.8rem 2.5rem ; 
+    text-align: left ;
+    border-radius: 8px ;
+    box-sizing: border-box ;
+    color: #6a8b91;
+    font-size: 1rem;
+  }
+  .site-nav .dropdown-menu a:hover {
+    background-color: #EAF2F3 ; 
+    color: #2F565D ;
+  }
+ /* AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://chatgpt.com/share/6b0e35f8-f290-83ee-91e5-ff873bfe1e60 */
+  .nav-dropdown > a i {
+    transition: transform 0.3s ease;
+  }
+  .nav-dropdown.open > a i {
+    transform: rotate(180deg);
+  }
+  .hero { grid-template-columns: 1fr; padding: 3rem 2rem; }
+  .footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+  /*AI Declaration ends: text-wrap */
+}
+/* ================= Hero ================= */
+.hero {
+  background-color:#7CAEB6;
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  position: relative;
+}
+.hero-content { 
+  color: white;
+  max-width: unset;
+}
+.say-hello {
+	font-size: 2rem;
+	letter-spacing: 1.5px;
+	font-weight: bold;
+	display: flex;
+	align-items:center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+	margin-top: -4rem;
+	color: #eff5f6; 
+}
+.hero-content h2 { 
+  font-size: 4rem; 
+  line-height: 1.1; 
+  letter-spacing: -1px;
+  display: block;
+  margin-top: -1rem;
+  color: #000
+}
+.hero-desc { 
+  font-size:1.5rem; 
+  color: #eff5f6; 
+  line-height: 2rem;
+  display: block;
+  margin-bottom: -2rem;
+}
+.section-tag {
+	font-size: 0.75rem;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #000;
+	margin-bottom:0.5rem;
+	}
+.section-desc {
+	color:#000;
+	font-size: 1rem;
+	margin-bottom: 1.5rem;
+	}
+/* ================= footer ================= */
+.footer {
+  background-color: #7CAEB6;
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-center {
+  color: #000;
+  flex: 1;
+  text-align: center;
+  font-size: 1.5rem;
+}
+.footer-right {
+	display: flex;
+	align-items: center;
+	gap: 1rem; }
+.social-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  color: white; text-decoration: none;
+}
+.back-top {
+	color: white;
+	text-decoration: none;
+	font-size: 0.8rem;
+	font-weight: bold;
+	margin-left: 1rem;
+}
+/* contact.css */
+.main-grid {
+  margin: 3rem auto 1rem 1rem;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  grid-template-areas: 
+    "form sidebar"
+    "steps sidebar"
+    "disclaimer sidebar";
+  gap: 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+/* ================= left card ================= */
+.form-card {
+  grid-area: form;
+  background: #c4dbde;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+.form-card h2{ font-size: 1.8rem; margin-bottom: 0.5rem; }
+/* ================= internal contactForm ================= */
+#contactForm { 
+  background: #EFF5F6; 
+  color: #2F565D; 
+  padding: 1.6rem; 
+  border-radius: 1.6rem; 
+  border: 1px solid #A9CDD3;
+  border-top: 6px solid #2F565D; 
+  display: grid; 
+  gap: 0.9rem; 
+  font-size: 1rem; 
+  box-shadow: 0 15px 35px rgba(47, 86, 93, 0.1);
+}
+#contactForm label { 
+  display: flex; 
+  align-items: flex-start; 
+  background: #E6F0F2; 
+  border: 1px solid #A9CDD3;
+  padding: 0.8rem; 
+  border-radius: 0.6rem; 
+  font-size: 1rem; 
+  margin: 0;
+} 
+/* （Full name, Email ...） */
+#contactForm label p { 
+  flex: 0 0 30%; 
+  text-align: right; 
+  color: #000; 
+  margin-right: 0.9rem; 
+  margin-top: 0.8rem;
+  font-size: 1.1rem; 
+  font-weight: bold; 
+} 
+/* input contactForm */
+#contactForm .input_text, 
+#contactForm .message { 
+  flex: 1; 
+  width: 100%; 
+  padding: 0.8rem; 
+  border: 1px solid #5E7478; 
+  border-radius: 0.5rem; 
+  background: #F7FCFC;
+  color: #333;
+  font-size: 1rem; 
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  font-family: inherit;
+} 
+#contactForm .input_text:focus,
+#contactForm .message:focus {
+  border: 1px solid #2F565D; 
+  box-shadow: 0 0 0 3px rgba(47, 86, 93, 0.15); 
+  }
+#contactForm .message { 
+  resize: vertical; 
+  min-height: 7.5rem; 
+}
+#contactForm .button-container { 
+  display: flex; 
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+} 
+#contactForm .button { 
+  padding: 0.6rem 1.3rem; 
+  background: #2F565D; 
+  color: #fff; 
+  border: none; 
+  border-radius: 0.3rem; 
+  cursor: pointer; 
+  font-weight: bold; 
+  font-size: 1rem; 
+  transition: background 0.2s;
+}
+#contactForm .button:hover {
+  background: #1e3b41;
+}
+/* ================= right card ================= */
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.dark-card {
+  background-color: #537479;
+  color: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+}
+.dark-card h2 { font-size: 1.5rem; margin-bottom:1rem; }
+.dark-card .section-desc { color: #dfebed; margin-bottom:1rem; }
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+.icon-box {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  display: flex; justify-content: center; align-items: center;
+  color: #d1e0e3;
+}
+.method-label { font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 0.2rem; }
+.method-value { font-size: 0.85rem; font-weight: 500; word-break: break-all; }
+.copy-icon { position: absolute; right: 0; color: #9fb5ba; cursor: pointer; }
+.relocation-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-top: 1.5rem;
+}
+.relocation-badge .dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; }
+.light-card {
+  background: #b4c8ca;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  margin-top:1.5rem
+}
+.icon-box-large {
+  width: 48px; height: 48px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  display: flex; justify-content: center; align-items: center;
+  color: #000;
+  font-size: 1.2rem;
+}
+.light-card h3 { font-size: 1.2rem;}
+.light-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.text-link { color: var(--text-main); text-decoration: none; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; } 
+/* AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/xcgCFopOye0uxpXP9*/
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal.show {
+  display: flex;
+}
+/*AI Declaration ends: text-wrap */
+.modal-content {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+.modal-content h2 {
+  color: #2F565D;
+  margin-bottom: 1rem;
+}
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  border: none;
+  background: transparent;
+}
+.success-icon {
+  font-size: 3rem;
+  color: #28a745;
+  margin-bottom: 1rem;
+}
+/* ================= Toast error ================= */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2F565D;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  display: none;
+  z-index: 9999;
+}
+.toast.show {
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .main-grid { grid-template-columns: 1fr; grid-template-areas: "form" "sidebar" "steps" "disclaimer"; margin-top: 1rem; }
+}
+/* ================ Home page==================================== */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  background: #7CAEB6;
+  overflow: hidden;
+  max-width: 100%;   
+  width: 100%;       
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.home-hero-content {
+  padding: 3rem 2rem;
+  flex: 1;
+  min-height: auto; 
+}
+.hero-subtitle { font-size: 2rem; color: #eff5f6; margin-top:-3rem; font-weight: bold;}
+.hero-title { font-size: 3.5rem; color: #111; line-height: 1.1; margin-bottom: 1rem; }
+.hero-aspiration { font-size: 1.8rem; color: #eff5f6; margin-bottom: 1rem; font-weight: normal; }
+.highlight-text { color: #f2dfa0; font-weight: bold; }
+.home-hero .hero-desc { font-size: 1.5rem; color: #eef5f6; margin-bottom: 2rem; line-height: 1.6; }
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary, .btn-secondary {
+  padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1rem; transition: all 0.2s;
+}
+.btn-primary { background: #EFF5F6; color: #2F565D; border: 2px solid #EFF5F6; }
+.btn-primary:hover { background: transparent; color: #fff; }
+.btn-secondary { background: transparent; color: #EFF5F6; border: 2px solid #EFF5F6; }
+.btn-secondary:hover { background: #EFF5F6; color: #2F565D; }
+
+.home-hero-image {
+  flex: 1; 
+  min-height: 300px; 
+  position: relative;
+}
+.home-hero-image img {
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  position: static; 
+  display: block;
+}
+.features-grid { grid-template-columns: repeat(3, 1fr); }
+.home-features {margin:1rem auto 2rem auto; padding: 0 2rem;
+}
+.features-heading {font-size: 2.5rem; color: #4a6a70; font-weight: bold;}
+.features-grid {
+  display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+}
+.feature-card {
+  background: #fff; border: 2px solid #e0e0e0; border-radius: 20px; padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; transition: border-color 0.3s, box-shadow 0.3s;
+}
+.feature-card:hover {
+  border-color: #7CAEB6; box-shadow: 0 8px 24px rgba(124, 174, 182, 0.15);
+}
+.feature-icon { width: 80px; height: 80px; margin-bottom: 1rem;}
+.feature-icon img { width: 100%; height: 100%; object-fit: contain; }
+.feature-card h3 { font-size: 1.4rem; color: #111; margin-bottom: 0.5rem; font-weight: bold;}
+.feature-text { color: #555; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; flex: 1; }
+.feature-link { color: #4a6a70; text-decoration: underline; font-weight: bold; font-size: 0.9rem; }
+.feature-link:hover { color: #2F565D; }
+
+@media (min-width: 992px) {
+  .home-hero { flex-direction: row; align-items: stretch; max-height: 550px; }
+  .home-hero-content { flex: 0 0 55%; padding: 4rem 3rem; }
+  .home-hero-image { flex: 0 0 45%; position: relative; min-height: 50%; }
+  .home-hero-image img { position: absolute; top: 0; left: 0; }
+  .features-grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* ============Skills Page============== */
+.skills-section{
+  margin: 1rem auto; 
+  padding: 0 2rem;
+}
+.skills-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.skills-section h2 {
+  font-size: 2rem; 
+  font-weight: bold;
+  color:#4a6a70; 
+  margin-bottom: 0.5rem;
+}
+.sfia-card {
+  background: #F8FAFB;
+  border: 1.5px solid #BACED1;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+}
+.sfia-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.sfia-tag {
+  background: #2F565D; 
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+
+.sfia-header h3 {
+  font-size: 1.4rem;
+  color: #2F565D;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.progress-bar {
+  background: #F8FAFB;
+  height: 14px;
+  border: 1px solid #2F565D;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: #7CAEB6;
+}
+.sfia-desc {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8; 
+}
+.skills-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom:3.5rem;
+}
+@media (min-width: 768px) {
+  .skills-grid-2 { grid-template-columns: 1fr 1fr; }
+  .skills-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/*AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/xFWZXYJtWGjEheZtq*/
+.tool-tags span {
+  background: #9BC4C9;
+  color: #111;
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+/*AI Declaration ends: text-wrap */
+/* ====================Portfolio ========================== */
+.portfolio-section {
+  padding: 2rem 0 2rem 0;
+  background-color: #F7FAFA;
+}
+/*AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/xqFRlsQoievGL1pCB */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+/*AI Declaration ends: text-wrap */
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #dce7e8;
+  border-radius: 16px;
+  padding: 1rem;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(124, 174, 182, 0.15);
+}
+/*AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/x0j0rO8M2InJ1VIKG*/
+.card-preview {
+  width: 100%;
+  height: 240px;
+  background-color: #e8f1f2;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 1rem;
+}
+.card-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; 
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.card-info {
+  padding: 0 0.5rem 1rem 0.5rem;
+  margin-top: auto;
+}
+.card-meta {
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #7caeb6;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  color: #2F565D;
+  font-weight: bold;
+}
+.cta-section {
+  padding: 2rem 2rem; 
+  text-align: center; 
+}
+.cta-title {
+  font-size: 2.5rem;
+  color: #2F565D;
+  font-weight: bold;
+}/*AI Declaration ends: text-wrap */
+@media (max-width: 768px) {
+  .portfolio-grid { grid-template-columns: 1fr; } 
+  .card-preview { height: 200px; }
+}
+/* =============Internship================================== */
+.internship-section { margin: 1rem auto; padding: 0 2rem; }
+.bg-light-blue { background-color: #deebec; padding: 5rem 2rem; }
+
+/* AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/xAij53zZvDcaBlbmC*/
+.company-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #D1E1E1;
+  border-radius: 16px;
+  padding: 3rem;
+  gap: 2.5rem;
+}
+.company-card p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.company-logo-box {
+  width: 100%;
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden; 
+}
+.company-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+}
+.company-content { color: #444; line-height: 1.7; }
+.btn {
+  background: #7CAEB6; color: #fff; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold; display: inline-block; 
+}
+.timeline-title {
+  font-size: 2rem;
+  color: #2F565D;
+  margin-bottom: 3rem;
+}
+.timeline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 2.5rem;
+}
+.timeline-line {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  width: 2px;
+  background-color: #82bbc4;
+}
+.timeline-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  position: relative;
+  z-index: 2;
+}
+.timeline-dot {
+  position: absolute;
+  top: 2rem;
+  left: -2.3rem;
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  border: 4px solid #7CAEB6;
+  border-radius: 50%;
+}
+.timeline-week {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #7CAEB6;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+.timeline-card h3 {
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 0.8rem;
+}
+.timeline-card p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+.reflection-card {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .company-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .company-logo-box {
+    flex: 0 0 45%;
+    height: 350px;
+    margin: 0;
+  }
+  .company-content {
+    flex: 1;
+  }
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+  .timeline-grid .timeline-line {
+    top: 10px;
+    bottom: auto;
+    width: 100%;
+    height: 2px;
+  }
+  .timeline-grid .timeline-dot {
+    top: -26px;
+    transform: none;
+  }
+}
+/* =========Testimonials====================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+/* Show modal */
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+/* ================= Modal Content ================= */
+.modal-content {
+  position: relative;
+  background: #F7FAFA;
+  width: 90%;
+  max-width: 650px;
+  max-height: 85vh;
+  padding: 45px;
+  overflow-y: auto;
+  transform: translateY(30px);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+/* Close button */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #333;
+}
+/* Modal text */
+.modal-meta {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 15px;
+}
+.modal-content h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #222;
+}
+.modal-divider {
+  height: 1px;
+  background: #ddd;
+  margin-bottom: 25px;
+}
+.modal-comments {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #555;
+}
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 35px 25px;
+    width: 92%;
+  }
+  .modal-content h2 {
+    font-size: 25px;
+  }
+}
+/* =============Hobbies====================== */
+main.hobbies-hero {
+  max-width: 1500px;
+  margin: 2rem auto 2rem auto ;
+  padding: 0rem 1rem;
+}
+main.hobbies-hero .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) ;
+  gap: 2rem ;
+}
+@media (max-width: 768px) {
+  main.hobbies-hero .portfolio-grid {
+    grid-template-columns: 1fr ;
+  }
+}
+main.hobbies-hero .card-preview {
+  height: 280px;
+}

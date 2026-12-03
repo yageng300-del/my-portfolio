@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Ya Geng - Data Analyst</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo-area">
+      <div class="avatar">
+        <img src="images/logo.png" alt="Ya Geng Logo">
+      </div>
+      <div class="title-area">
+        <h1>Data Analyst</h1>
+        <p>Ya Geng</p>
+      </div>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+		<div class="nav-dropdown">
+		  <a href="#" class="active">Career <i class="fa-solid fa-chevron-down"></i></a>
+		  <div class="dropdown-menu">
+			<a href="internship.html">Internship</a>
+			<a href="skills.html" class="active">Skills</a>
+		  </div>
+		</div>
+
+      <div class="nav-dropdown">
+        <a href="#">Work <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="Portfolio.html">Portfolio</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#">About <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="Testimonials.html">Testimonials </a>
+          <a href="Hobbies.html">Hobbies</a>
+        </div>
+      </div>
+      
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+ 	<section class="hero">
+		<div class="hero-content">
+		  <p class="say-hello">Let's see what I can do.</p>
+		  <h2>Skills for my career</h2>
+		  <p class="hero-desc">
+			According to the <a href="https://www.sfia-online.org/">Skills Framework for the Information Age (SFIA)</a>, a Data Analyst combines four core skills. Each bar shows my honest current level against the professional target for a graduate analyst (SFIA Level 3)
+		  </p>
+		</div>
+	  </section>
+  <main>
+  <section class="skills-section">
+  <h2>Core SFIA skills</h2>
+  
+  <div class="skills-grid-2">
+   
+    <div class="sfia-card">
+      <div class="sfia-header">
+        <span class="sfia-tag">VISL</span>
+        <h3>Data visualisation</h3>
+      </div>
+      <!-- 这里的 width 决定进度条长度，比如 80% -->
+      <div class="progress-bar"><span style="width: 80%;"></span></div>
+      <p class="sfia-desc">Designing dashboards and charts that make patterns obvious. I work with Power BI and Tableau, and follow data-viz best practice: one message per chart, honest axes, colour with purpose.</p>
+    </div>
+
+    <!-- 卡片 2 -->
+    <div class="sfia-card">
+      <div class="sfia-header">
+        <span class="sfia-tag">DTAN</span>
+        <h3>Data modelling & design</h3>
+      </div>
+      <div class="progress-bar"><span style="width: 70%;"></span></div>
+      <p class="sfia-desc">Turning messy requirements into entity-relationship models and clean relational schemas. Normal forms, keys and constraints are second nature now.</p>
+    </div>
+
+    <!-- 卡片 3 -->
+    <div class="sfia-card">
+      <div class="sfia-header">
+        <span class="sfia-tag">DENG</span>
+        <h3>Data engineering</h3>
+      </div>
+      <div class="progress-bar"><span style="width: 60%;"></span></div>
+      <p class="sfia-desc">Building reliable pipelines: extracting from APIs and databases, cleaning with Python (pandas), and loading into analysis-ready structures.</p>
+    </div>
+
+    <!-- 卡片 4 -->
+    <div class="sfia-card">
+      <div class="sfia-header">
+        <span class="sfia-tag">BUSA</span>
+        <h3>Business situation analysis</h3>
+      </div>
+      <div class="progress-bar"><span style="width: 90%;"></span></div>
+      <p class="sfia-desc">Framing the business question before touching the data. Investigating root causes and translating findings into recommendations stakeholders act on.</p>
+    </div>
+  </div>
+</section>
+    <!-- 2. Toolset & supporting skills 区域 -->
+    <section class="skills-section">
+	  <h2>Toolset & supporting skills</h2>
+	  
+	  <div class="skills-grid-3">
+		<!-- 卡片 1：技术工具 -->
+		<article class="sfia-card">
+		  <h3>Technical tools</h3>
+		  <div class="tool-tags">
+			<span>Python · pandas</span>
+			<span>SQL</span>
+			<span>Power BI</span>
+			<span>Tableau</span>
+			<span>Excel</span>
+			<span>R (basics)</span>
+		  </div> 
+		  <!-- 👇 改成 sfia-desc -->
+		  <p class="sfia-desc">My daily toolbox for cleaning, querying and presenting data.</p>
+		</article>
+
+		<!-- 卡片 2 -->
+		<article class="sfia-card">
+		  <h3>Communication</h3>
+		  <!-- 👇 改成 sfia-desc -->
+		  <p class="sfia-desc">Writing for the web, plain-language summaries and confident presentations. A chart nobody understands is a chart that changes nothing.</p>
+		</article>
+
+		<!-- 卡片 3 -->
+		<article class="sfia-card">
+		  <h3>Attention to detail</h3>
+		  <p class="sfia-desc">Validation habits from my maths background: every number gets checked twice, every source gets cited, every assumption gets written down.</p>
+		</article>
+	  </main>
+
+  <footer class="footer">
+    <div class="footer-center">
+      © 2026 Ya Geng. All rights reserved.
+    </div>
+    <div class="footer-right">
+      <a href="mailto:test@example.com" class="social-btn" aria-label="Email">
+        <i class="fa-regular fa-envelope"></i>
+      </a>
+      <a href="https://github.com/" target="_blank" class="social-btn" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="#" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

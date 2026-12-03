@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Ya Geng - Data Analyst</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ===== Header / Navigation ===== -->
+  <header class="site-header">
+    <div class="logo-area">
+      <div class="avatar">
+        <img src="images/logo.png" alt="Ya Geng profile photo">
+      </div>
+      <div class="title-area">
+        <h1>Data Analyst</h1>
+        <p>Ya Geng</p>
+      </div>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+
+      <div class="nav-dropdown">
+        <a href="#">Career <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="internship.html">Internship</a>
+		  <a href="skills.html">Skills</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#">Work <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+		 <a href="Portfolio.html">Portfolio</a>
+         <a href="gallery.html">Gallery</a>
+		  </div>
+      </div>
+	<div class="nav-dropdown">
+        <a href="#">About <i class="fa-solid fa-chevron-down"></i></a>
+	   <div class="dropdown-menu">
+		 <a href="Testimonials.html">Testimonials </a>
+         <a href="Hobbies.html">Hobbies</a>
+		  </div>
+		</div>
+		
+		<a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="say-hello">HELLO!</p>
+      <h2>Let's start a conversation.</h2>
+      <p class="hero-desc">
+        I turn messy questions into clear decisions. Tell me about the role, the team,
+        or the problem you're trying to solve — I'll reply within two business days.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Main ===== -->
+  <main class="main-grid">
+
+    <!-- Left: form card -->
+    <section class="form-card">
+      <p class="section-tag">01 SEND A NOTE</p>
+      <h2 class="form-heading">What would you like to talk about?</h2>
+      <p class="section-desc">
+        Share a little context and the best way to reach you. No perfect brief required.
+      </p>
+	  
+	  <form id="contactForm" novalidate>
+  <h2 class="form-title">CONTACT FORM</h2>
+
+  <label>
+    <p>Full name</p>
+    <input type="text" placeholder="Please enter your full name" class="input_text" name="name" id="name" required autofocus>
+  </label>
+
+  <label>
+    <p>Email</p>
+    <input type="email" placeholder="Please enter your email address" class="input_text" name="email" id="email" required>
+  </label>
+
+  <label>
+    <p>Message</p>
+    <textarea class="message" placeholder="Please enter your message" name="message" id="message" required></textarea>
+  </label>
+
+  <div class="button-container">
+    <button type="submit" class="button">Submit</button>
+  </div>
+</form>
+    </section>
+
+    <!-- Right: contact info -->
+    <aside class="contact-sidebar">
+      <div class="dark-card">
+        <p class="section-tag" style="color: #fff;">02 DIRECT LINES</p>
+        <h2 class="sidebar-heading">Other ways to reach me</h2>
+        <p class="section-desc";>Prefer a different channel? These all come straight to me.</p>
+
+        <div class="contact-method">
+          <div class="icon-box"><i class="fa-regular fa-envelope"></i></div>
+          <div>
+            <p class="method-label">EMAIL</p>
+            <p class="method-value">ygeng@students.federation.edu.au</p>
+          </div>
+         
+        </div>
+
+        <div class="contact-method">
+          <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <p class="method-label">PHONE</p>
+            <p class="method-value">+86 153 2165 2367</p>
+          </div>
+        </div>
+
+        <div class="contact-method contact-method--last">
+          <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <p class="method-label">LOCATION</p>
+            <p class="method-value">Shijiazhuang, Hebei, China</p>
+          </div>
+        </div>
+
+        <div class="relocation-badge">
+          <span class="dot"></span> Open to relocation across China
+        </div>
+      </div>
+	  
+      <div class="light-card">
+        <div class="icon-box-large"><i class="fa-regular fa-calendar"></i></div>
+        <h3 class="light-card-heading">Planning a call?</h3>
+        <p>
+          I'm easiest to reach Tuesday to Thursday, 10am–3pm AEST. Mention a couple of
+          times that suit you and I'll confirm.
+        </p>
+        <a href="mailto:your.name@example.com" class="text-link">
+          Request a time <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+        <div class="footer-center">
+      © 2026 Ya Geng. All rights reserved.
+    </div>
+    <div class="footer-right">
+       <a href="mailto:your.name@example.com" class="social-btn" aria-label="Email">
+			<i class="fa-regular fa-envelope"></i></a>
+	   <a href="https://github.com/" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
+			<i class="fa-brands fa-github"></i></a>
+      <a href="#" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <!-- AI Declaration begins: used for learning how text
+wrap works to fix awkward single words. Full conversation located at https://www.doubao.com/thread/x0NK2sPHbHi8lsjRg-->
+  <div id="successModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close">&times;</button>
+      <i class="fa-regular fa-circle-check success-icon"></i>
+      <h2 id="modalTitle">Message Sent!</h2>
+      <p>Thank you for contacting me. I'll get back to you within two business days.</p>
+    </div>
+  </div>
+  <!-- AI Declaration ends: text-wrap -->
+  <!-- Toast for copy feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+	 <script src="js/main.js"></script>
+	<script src="js/contact.js"></script>
+</body>
+</html>
